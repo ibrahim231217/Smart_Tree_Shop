@@ -1,0 +1,12 @@
+.inter-font{
+  font-family: "Inter", sans-serif;
+}
+
+/* *{
+    background-color: #CFF0DC;
+} */
+
+.activeNow{
+    background-color: #15803D;
+    color: white;
+}

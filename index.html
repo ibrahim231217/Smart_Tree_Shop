@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Earth</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+
+<body class="inter-font">
+  <header>
+    <div class="flex flex-col md:flex-row justify-around items-center bg-[#15803D] py-5 gap-3">
+      <h2 class="text-white font-bold text-lg">Smart Tree Shop</h2>
+      <ul class="flex gap-8 text-white font-medium text-[11px] md:text-[16px]">
+        <li>About</li>
+        <li>Gallery</li>
+        <li>Plant a Tree</li>
+      </ul>
+      <button class="py-1 md:2 px-4 rounded-[300px] bg-[#FACC15] font-medium text-[#15803D]">Plant A Tree</button>
+    </div>
+  </header>
+
+  <main class="bg-[#F0FDF4]">
+
+    <!-- Banner -->
+    <div class="text-center py-30 mb-20 bg-[#CFF0DC] bg-[url(./assets/hero-leaf1.png),_url(./assets/hero-leaf2.png)] bg-no-repeat bg-[position:bottom_left,bottom_right] bg-[length:150px,150px] md:bg-[length:250px,250px] lg:bg-[length:450px,450px]">
+      <h1 class="text-5xl font-bold mb-2 w-[80%] m-auto">Plant a Tree, Grow a Future</h1>
+      <p class="text-[#1F2937] mb-6 w-[80%] m-auto">Join our mission to plant 1 million trees and make the Earth greener for future generations.</p>
+      <button class="py-2 px-4 rounded-[300px] bg-[#FACC15] font-medium text-[#15803D]">Get Involved</button>
+    </div>
+
+    <!-- Tree Section -->
+    <section class="mb-28">
+      <h1 class="text-[32px] font-semibold text-center mb-10">Choose Your Trees</h1>
+
+      <section id="spinner" class="flex justify-center items-center py-14 hidden">
+        <span class="loading loading-dots loading-xl"></span>
+      </section>
+
+      <div id="mainSection" class="flex justify-around flex-col lg:flex-row gap-4 w-[95%] m-auto">
+
+        <!-- Sidebar -->
+        <div id="sideCatagory">
+          <div class="drawer lg:drawer-open">
+            <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
+            <div class="drawer-content flex flex-col items-center justify-center">
+              <label for="my-drawer-2" class="btn drawer-button lg:hidden py-2 px-4 rounded-[300px] bg-[#15803D] font-medium text-white hover:bg-[#1fcc5e]">Select Category</label>
+            </div>
+            <div class="drawer-side">
+              <label for="my-drawer-2" aria-label="close sidebar" class="drawer-overlay text-[20px] font-semibold">Categories</label>
+              <ul id="sidebar" class="menu bg-base-200 md:bg-[#F0FDF4] text-base-content min-h-full w-50 p-3">
+                <li><a id="allTreeId" onclick="allTree()" class="hover:bg-[#15803D] font-semibold text-[16px] mb-1 class_active">All Trees</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spinner for Category -->
+        <section id="spinner2" class="flex flex-row justify-center items-start hidden">
+          <span class="loading loading-dots loading-xl"></span>
+        </section>
+
+        <!-- Cards -->
+        <div id="tree_Cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full mx-auto"></div>
+
+        <!-- Cart Section -->
+        <div class="bg-white rounded-lg w-auto lg:w-[350px] shadow-lg p-4">
+          <h1 class="text-[20px] font-semibold mb-4">Your Cart</h1>
+
+          <div id="carts" class="flex flex-col gap-2"></div>
+
+          <!-- Price Summary -->
+          <div id="total_price" class="space-y-2 mt-3">
+            <hr class="w-full mx-auto">
+            <div class="flex justify-between items-center">
+              <h2 class="font-bold">Subtotal:</h2>
+              <h3><i class="fa-solid fa-bangladeshi-taka-sign"></i><span id="cart_span">0</span></h3>
+            </div>
+            <div class="flex justify-between">
+              <p>Delivery Charge:</p>
+              <p><span id="delivery_charge">50</span> BDT</p>
+            </div>
+            <div class="flex justify-between">
+              <p>Shipping Cost:</p>
+              <p><span id="shipping_cost">30</span> BDT</p>
+            </div>
+            <div class="flex justify-between">
+              <p>Discount:</p>
+              <p>-<span id="discount_amount">0</span> BDT</p>
+            </div>
+            <hr>
+            <div class="flex justify-between items-center font-bold">
+              <h3>Total:</h3>
+              <h3><i class="fa-solid fa-bangladeshi-taka-sign"></i><span id="final_total">0</span></h3>
+            </div>
+
+            <!-- Coupon -->
+            <div class="flex gap-2 mt-2">
+              <input id="coupon_input" type="text" placeholder="Enter Coupon" class="input input-sm border-gray-300 w-full" />
+              <button onclick="applyCoupon()" class="btn btn-sm bg-[#15803D] text-white">Apply</button>
+            </div>
+
+            <!-- Balance -->
+            <div class="mt-3 p-2 bg-[#DCFCE7] rounded-lg">
+              <div class="flex justify-between items-center">
+                <p class="font-semibold text-[#15803D]">Balance:</p>
+                <p><i class="fa-solid fa-bangladeshi-taka-sign"></i><span id="user_balance">1000</span></p>
+              </div>
+              <button onclick="addMoney()" class="btn btn-xs bg-[#FACC15] text-[#15803D] mt-2 w-full">Add +1000 BDT</button>
+            </div>
+
+            <p id="balance_warning" class="text-red-600 text-sm hidden mt-2">⚠️ Not enough balance!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <dialog id="my_modal_1" class="modal">
+      <div class="modal-box">
+        <div id="modal_Show"></div>
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+  </main>
+
+  <footer class="bg-[#14532D] text-white text-[16px] p-6">
+    <h1 class="text-center">© 2025 Smart Tree Shop. All Rights Reserved. </h1>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
