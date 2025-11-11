@@ -1,0 +1,52 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "user": "Abdullah",
+      "plantName": "Aloe Vera",
+      "comment": "Lovely plant, grows fast and easy to care for."
+    },
+    {
+      "id": 2,
+      "user": "Saimon",
+      "plantName": "Snake Plant",
+      "comment": "Survives even when I forget to water it!"
+    },
+    {
+      "id": 3,
+      "user": "Rafiq",
+      "plantName": "Monstera",
+      "comment": "Love the big leaves — adds a tropical touch."
+    },
+    {
+      "id": 4,
+      "user": "Nasir",
+      "plantName": "Peace Lily",
+      "comment": "Blooms nicely and purifies the air."
+    },
+    {
+      "id": 5,
+      "user": "Jahid",
+      "plantName": "Spider Plant",
+      "comment": "Grows quickly and looks great hanging."
+    },
+    {
+      "id": 6,
+      "user": "Imran",
+      "plantName": "Pothos",
+      "comment": "Very low maintenance, perfect for beginners."
+    },
+    {
+      "id": 7,
+      "user": "Farhan",
+      "plantName": "Jade Plant",
+      "comment": "Cute and small, needs very little water."
+    },
+    {
+      "id": 8,
+      "user": "Sabbir",
+      "plantName": "Boston Fern",
+      "comment": "Adds a lush green vibe to my living room."
+    }
+  ]
+}
