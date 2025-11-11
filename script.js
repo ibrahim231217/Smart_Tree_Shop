@@ -1,5 +1,3 @@
-// ====================== EXISTING CODE =========================
-
 // spinner for all cards
 const manageSpinnerAll = (status) => {
   if (status == true) {
@@ -48,27 +46,26 @@ const showCatagories = (cataArray) => {
 };
 loadCatagories();
 
-// ====================== NEW FEATURES START =========================
 
-// 🔥 NEW: Balance, charges, and coupon system variables
+//  Balance, charges, and coupon system 
 let userBalance = 1000;
 let deliveryCharge = 50;
 let shippingCost = 30;
 let discountPercent = 0;
 
-// 🔥 NEW: update balance display
+//  update balance 
 const updateBalance = () => {
   document.getElementById("user_balance").innerText = userBalance;
 };
 
-// 🔥 NEW: add money function
+//  add money 
 const addMoney = (amount = 1000) => {
   userBalance += amount;
   updateBalance();
   alert(`Balance Added! New Balance: ${userBalance} BDT`);
 };
 
-// 🔥 NEW: coupon apply function
+//  coupon  function
 const applyCoupon = () => {
   const code = document.getElementById("coupon_input").value.trim();
   if (code === "FRUITY10") {
@@ -82,7 +79,7 @@ const applyCoupon = () => {
   calculateFinalTotal();
 };
 
-// 🔥 NEW: main calculation function
+// 🔥   calculation function
 const calculateFinalTotal = () => {
   const subtotal =
     parseInt(document.getElementById("cart_span").innerText) || 0;
@@ -98,14 +95,14 @@ const calculateFinalTotal = () => {
     discountAmount.toFixed(2);
   document.getElementById("final_total").innerText = finalTotal.toFixed(2);
 
-  // 🔥 Check balance limit
+  //  Check balance limit
   if (finalTotal > userBalance) {
     document.getElementById("balance_warning").classList.remove("hidden");
   } else {
     document.getElementById("balance_warning").classList.add("hidden");
   }
 };
-// ====================== NEW FEATURES END =========================
+
 
 // onclick filter cards by catagory function
 const filterCatagory = (catId) => {
@@ -193,7 +190,7 @@ const showCards = (cardData) => {
 };
 loadCards();
 
-// ==================== CART FUNCTIONS =======================
+//  CART FUNCTIONS 
 const loadCart = (cartId) => {
   const url = `https://openapi.programming-hero.com/api/plant/${cartId}`;
   fetch(url)
@@ -234,7 +231,7 @@ const totalCart = (value) => {
     const num = parseInt(cartTotalSpan.innerText);
     cartTotalSpan.innerText = `${num + cartValue}`;
 
-    calculateFinalTotal(); // 🔥 NEW: update totals every time
+    calculateFinalTotal();
   }
   getTotal();
 };
@@ -254,11 +251,11 @@ const minusTotal = (id) => {
       const cartSpan = document.getElementById("cart_span");
       const cartInnerText = parseInt(cartSpan.innerText);
       cartSpan.innerText = `${cartInnerText - priceData}`;
-      calculateFinalTotal(); // 🔥 update totals again
+      calculateFinalTotal(); //  update totals again
     });
 };
 
-// ==================== MODAL FUNCTION =======================
+// MODAL FUNCTION 
 const plantDetails = (details) => {
   const url = `https://openapi.programming-hero.com/api/plant/${details}`;
   fetch(url)
