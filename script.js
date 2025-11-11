@@ -277,6 +277,32 @@ const plantDetails = (details) => {
     });
 };
 
+
+////back to top btn
+
+const backToTopBtn = document.getElementById('backToTopBtn');
+
+// Show button when user scrolls down 100px from top
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.remove('hidden');
+  } else {
+    backToTopBtn.classList.add('hidden');
+  }
+});
+
+// Scroll smoothly back to top when button is clicked
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  });
+});
+
+
+
+
+
 // fetching review data and adding
 
 fetch("./reviews.json")
